@@ -1,4 +1,4 @@
-# RetroTouch 1.0.0-beta.13 — Einbau- und Bedienungsanleitung
+# RetroTouch 1.0.0-beta.14 — Einbau- und Bedienungsanleitung
 
 ## 1. Was RetroTouch ist
 
@@ -42,7 +42,7 @@ Das Spiel übernimmt:
 
 ## 3. AAR einbinden
 
-`RetroTouch-1.0.0-beta.13.aar` hierhin kopieren:
+`RetroTouch-1.0.0-beta.14.aar` hierhin kopieren:
 
 ```text
 app/libs/retrotouch.aar
@@ -593,7 +593,7 @@ Das Settings-Symbol öffnet den Editor. Ein Element auswählen und anschließend
 - `SMALL` / `LARGE`: ausgewähltes Element verkleinern oder vergrößern;
 - `ALPHA`: fünf Transparenzstufen durchschalten;
 - `DELETE`: ausgewähltes Element entfernen;
-- `RESET`: Standardlayout des Spiels wiederherstellen;
+- `RESET`: Standardlayout des Spiels wiederherstellen, nach einer Rückfrage mit `OK` / `CANCEL`;
 - `SAVE`: aktuelles Layout speichern und Editor verlassen.
 
 Elemente lassen sich direkt verschieben. Auch der Settings-Button kann ausgewählt, verschoben,
@@ -639,6 +639,16 @@ if (Build.VERSION.SDK_INT >= 28) {
 Ohne Aufruf sind alle Ränder 0 und der Editor sieht aus wie bisher. Ein gespeicherter oder
 verschobener Settings-Button behält seinen Platz; `RESET` setzt ihn auf die Standardposition
 innerhalb der Ränder zurück.
+
+Bevor `RESET` etwas zurücksetzt, fragt RetroTouch „Reset this layout to the game's default?“ mit
+`OK` und `CANCEL` (1.0.0-beta.14). Nur `OK` setzt zurück; solange die Frage sichtbar ist, nimmt sie
+jede Berührung an. Das Spiel kann die Texte übersetzen oder die Rückfrage abschalten;
+`resetToDefault()` aus dem Spiel fragt nie:
+
+```java
+retroTouch.setResetConfirmationTexts("Layout auf Standard zurücksetzen?", "OK", "ABBRECHEN"); // optional, übersetzt
+retroTouch.setResetConfirmation(false); // nur, wenn das Spiel keine Rückfrage möchte
+```
 
 Die große Look-Fläche ist nur im Editiermodus sichtbar. Die Layouts liegen in den privaten
 App-Einstellungen und bleiben nach einem Neustart erhalten.

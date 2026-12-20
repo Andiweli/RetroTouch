@@ -1,4 +1,4 @@
-# RetroTouch 1.0.0-beta.13 — integration and usage guide
+# RetroTouch 1.0.0-beta.14 — integration and usage guide
 
 ## 1. What RetroTouch is
 
@@ -41,7 +41,7 @@ The host game provides:
 
 ## 3. Add the AAR
 
-Copy `RetroTouch-1.0.0-beta.13.aar` to:
+Copy `RetroTouch-1.0.0-beta.14.aar` to:
 
 ```text
 app/libs/retrotouch.aar
@@ -578,7 +578,7 @@ The settings icon opens the editor. Select a control and use:
 - `SMALL` / `LARGE`: resize the selection;
 - `ALPHA`: cycle through five opacity levels;
 - `DELETE`: remove the selection;
-- `RESET`: restore the host game's default layout;
+- `RESET`: restore the host game's default layout after a question with `OK` / `CANCEL`;
 - `SAVE`: persist the current mode's layout and close the editor.
 
 Controls can be dragged directly. The settings button can also be selected and moved, resized with
@@ -619,6 +619,16 @@ if (Build.VERSION.SDK_INT >= 28) {
 
 Without a call all insets are 0 and the editor looks as before. A settings button that was saved or
 moved keeps its saved place; `RESET` brings it back to its default inside the insets.
+
+Before `RESET` restores anything, RetroTouch asks "Reset this layout to the game's default?" with
+`OK` and `CANCEL` (1.0.0-beta.14). Only `OK` resets; while the question is shown it takes every
+touch. The game can translate the texts or turn the question off; `resetToDefault()` called by the
+game never asks:
+
+```java
+retroTouch.setResetConfirmationTexts("Layout auf Standard zurücksetzen?", "OK", "ABBRECHEN"); // optional
+retroTouch.setResetConfirmation(false); // only if the game does not want the question
+```
 
 The large look area is shown only in edit mode. Saved layouts are private app preferences; they
 remain available after restarting the game.

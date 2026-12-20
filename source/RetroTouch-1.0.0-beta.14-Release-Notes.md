@@ -1,3 +1,19 @@
+# RetroTouch 1.0.0-beta.14 — release notes
+
+## New in beta.14: RESET asks first
+
+- `RESET` in the editor now asks "Reset this layout to the game's default?" with `OK` and
+  `CANCEL`. Only `OK` resets; `CANCEL` closes the question and changes nothing. While the question
+  is shown it takes every touch, and it stays inside the safe insets.
+- `setResetConfirmationTexts(question, ok, cancel)` translates the texts, for example
+  `("Layout auf Standard zurücksetzen?", "OK", "ABBRECHEN")`.
+- `setResetConfirmation(false)` turns the question off; `isResetConfirmation()` reads the setting.
+- `resetToDefault()` called by the game never asks.
+- **Drop-in update:** everything else draws pixel-identically to beta.13, every beta.13 class and
+  method remains, and saved layouts keep format 2.
+
+---
+
 # RetroTouch 1.0.0-beta.13 — release notes
 
 Skins, new shapes, two-colour and filled icons, a four-button D-pad, octagonal stick gates and
